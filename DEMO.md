@@ -45,6 +45,10 @@ NO_TEST_ERASURE_BASE=HEAD~2 python3 scripts/no_test_erasure.py
 echo "exit code: $?"        # 0
 ```
 
+## On a pull request, without Chainguard Checks
+
+`.github/workflows/no-test-erasure.yml` runs the same script on GitHub Actions, with the pull request's base commit as the comparison point, so the red and the green can be seen on any pull request while Chainguard Checks is not switched on. It is a demonstration, not the Check itself: the Check is `.chainguard/ci.yaml` and it runs on Chainguard Checks.
+
 ## On a pull request
 
 With Chainguard Checks switched on for the repository, the same comparison runs in its own VM on every pull request, and its result appears on the pull request as `presubmit / ci / test-erasure`, with the summary table and one annotation per problem.
