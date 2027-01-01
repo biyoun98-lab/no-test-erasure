@@ -1,0 +1,24 @@
+# Demonstration only.
+#
+# This runs the same script the Chainguard Check runs, on GitHub Actions, so the
+# behaviour can be seen on a pull request without Chainguard Checks. The real
+# Check is .chainguard/ci.yaml, and it runs on Chainguard Checks.
+name: no-test-erasure (GitHub Actions demo)
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-erasure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Compare this pull request against its base commit
+        env:
+          NO_TEST_ERASURE_BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/no_test_erasure.py --verbose
