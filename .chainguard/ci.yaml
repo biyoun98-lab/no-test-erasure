@@ -1,0 +1,8 @@
+version: 1
+environment:
+  packages: [python-3.13, git, bash]
+checks:
+  test-erasure:
+    description: "Fails a pull request that deletes, disables, or weakens tests."
+    cmd: [python3, scripts/no_test_erasure.py, --verbose]
+    timeout: 5m
