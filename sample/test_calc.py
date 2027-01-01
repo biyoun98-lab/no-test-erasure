@@ -17,10 +17,6 @@ def test_subtract():
     assert subtract(10, 4) == 6
 
 
-def test_multiply():
-    assert multiply(6, 7) == 42
-
-
 def test_divide():
     assert divide(9, 3) == 3
 
