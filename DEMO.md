@@ -45,6 +45,13 @@ NO_TEST_ERASURE_BASE=HEAD~2 python3 scripts/no_test_erasure.py
 echo "exit code: $?"        # 0
 ```
 
+## What a run shows
+
+The check prints one annotation per run, so the result is readable without opening the log:
+
+- when it fails: `test cases dropped from 6 to 5 (sample/test_calc.py)`
+- when it passes: `No test was deleted, disabled, or weakened.`
+
 ## On a pull request, without Chainguard Checks
 
 `.github/workflows/no-test-erasure.yml` runs the same script on GitHub Actions, with the pull request's base commit as the comparison point, so the red and the green can be seen on any pull request while Chainguard Checks is not switched on. It is a demonstration, not the Check itself: the Check is `.chainguard/ci.yaml` and it runs on Chainguard Checks.
