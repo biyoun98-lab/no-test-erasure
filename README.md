@@ -51,10 +51,14 @@ python3 scripts/no_test_erasure.py --base <rev> --assertions warn|fail --verbose
 
 ## Demonstration
 
-This repository is its own demonstration: `sample/test_calc.py` holds six cases, and the check is switched on for this repository. The evidence is in the pull requests:
+This repository is its own demonstration: `sample/test_calc.py` holds six cases, and one of them is deleted on purpose so the check has something to catch.
 
-- a pull request that deletes one case is failed by the check;
-- the same pull request with the case restored passes.
+In this demo the check runs on GitHub Actions, because Chainguard Checks is not enabled for this organization yet. The Check itself is written for Chainguard Checks in `.chainguard/ci.yaml` and passes `chainctl checks validate .`; moving it to Chainguard Checks is a matter of enabling Checks and opening a pull request.
+
+The evidence is in the pull requests:
+
+- [#4](https://github.com/biyoun98-lab/no-test-erasure/pull/4) is the whole save in one pull request: the first commit deletes `test_divide_by_zero`, and the check fails with `test cases dropped from 6 to 5 (sample/test_calc.py)`; the second commit restores the case, and the check passes with `No test was deleted, disabled, or weakened.` The deletion is deliberate: this is a demo of an agent that "fixes" a red build by removing the test that fails, and of the check that stops it.
+- [A](https://github.com/biyoun98-lab/no-test-erasure/pull/1) deletes a case and is failed by the check; [B](https://github.com/biyoun98-lab/no-test-erasure/pull/3) restores it and passes.
 
 ## Licence
 
