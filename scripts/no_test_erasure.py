@@ -191,8 +191,20 @@ def main():
     errors = [p for p in problems if p[0] == "error"]
     warnings = [p for p in problems if p[0] == "warning"]
 
-    for severity, path, line, message in problems:
-        print("::%s file=%s,line=%d::%s" % (severity, path, line, message))
+    # One annotation per run, so the result is readable on the pull request and
+    # in the run's Annotations box without opening the log.
+    if errors:
+        line = errors[0][3]
+        if len(errors) > 1:
+            line += " (and %d more)" % (len(errors) - 1)
+        print("::error::%s" % line)
+    elif warnings:
+        line = warnings[0][3]
+        if len(warnings) > 1:
+            line += " (and %d more)" % (len(warnings) - 1)
+        print("::warning::%s" % line)
+    else:
+        print("::notice::No test was deleted, disabled, or weakened.")
 
     print("")
     print("::sandbox-summary::")
